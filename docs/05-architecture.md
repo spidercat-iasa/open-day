@@ -12,7 +12,7 @@ them work: the parts, who talks to whom, where the data lives, and the risks.
 | Part | What it is for |
 |---|---|
 | The page on the phone | Draws the screens and sends what was typed. It decides nothing and knows nothing it was not sent. |
-| The server program | The only part that decides. It finds the child, runs the placement rule and writes the places. |
+| The server program | The only part that decides. It finds the child, runs the placement rule and writes the places. The day before the evening it also runs once over everyone who registered ahead. |
 | The registration file | Who registered ahead. It comes out of another system. The app reads it and never writes to it. |
 | The database | Everything the app owns: the settings, the tracks, the groups, the late registrations and the places. |
 | The printed board | The names in each group, for the teachers at the doors. It is worked out from the places. Nobody types into it. |
@@ -97,7 +97,7 @@ The questions are the ones `04-screens.md` raised.
 | Start | Where is the name of the evening kept? | Settings. Next year the secretary changes two rows and nothing else. |
 | Start | Does an ID number that starts with zero survive? | It is text in every table, and padded to nine digits before it is compared. |
 | Start | What makes an ID number "not valid"? | Its last digit is worked out from the other eight. The page checks it, and the server program checks it again. No list of numbers is needed. |
-| Start | How does the app know which path? | The server program looks in this order: Places (has a place: show it), then the registration file and Registrations (registered, with tracks: give a place; without: ask for tracks), and if the ID number is nowhere, the registration form. |
+| Start | How does the app know which path? | The server program looks in this order: Places (has a place: show it), then the registration file and Registrations (registered, without tracks: ask for tracks), and if the ID number is nowhere, the registration form. A child who registered ahead with tracks is already in Places by the time the doors open. |
 | Choose tracks | Where does the child's name come from? | The registration file. A family that is not in it types the name themselves, in Quick registration. |
 | Choose tracks | Where does the list come from? | Tracks, the active rows. |
 | Choose tracks | What stops the same track twice? | The page refuses it, and the server program checks again. The page is never trusted. |
@@ -124,6 +124,20 @@ The questions are the ones `04-screens.md` raised.
 7. It writes the registration and the places in one go.
 8. It leaves the door, and answers.
 
+A child who already has a place is shown it even if the door is busy for too long. Showing a
+place that exists harms nobody, and nobody should be stuck at the entrance.
+
+### The day before
+
+The same placement rule runs once in a loop over every child who registered ahead with tracks.
+
+1. A rehearsal that writes nothing. It lists the rows it cannot use: an ID number that fails the
+   check, the same child twice, a track we do not offer, the same track twice.
+2. Those rows are fixed by hand, with the secretary, and the rehearsal runs again until it is
+   clean.
+3. The real run writes all the places in one go.
+4. Running it a second time by mistake changes nothing: a child who has a place is skipped.
+
 ## 5. The placement rule
 
 The rule is the app's own logic, and it is the starred card on the story map. It is given the
@@ -144,7 +158,7 @@ A risk is something I had never seen working, and that would stop the project if
 | 1 | The page must open with no sign-in and still read a school account's files. | `proofs/01-open-without-sign-in.md` | It can. Checked before anything else was drawn. |
 | 2 | Two families at once, one seat left. | `proofs/02-two-at-once/` | Both get it, unless only one is let in at a time. Hence the one door. |
 | 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills. But 40 children of 190 are sent back while other rooms have space. Open. |
-| 4 | The registration file is not what I assume. | `proofs/04-the-registration-file.md` | It is not. Five assumptions were wrong, and each changed something above. |
+| 4 | The registration file is not what I assume. | `proofs/04-the-registration-file.md` | It is not. Five assumptions were wrong, and each changed something above. Bad rows are now fixed the day before, not dropped on the evening. |
 | 5 | A parent gets one digit wrong and lands on another child. | `proofs/05-id-number/` | The check on the last digit catches every slip of one digit. The name on the screen covers the rest. |
 
 ## 7. What it is really built with
