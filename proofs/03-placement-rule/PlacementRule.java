@@ -36,31 +36,28 @@ public class PlacementRule {
         return rule;
     }
 
-    // One seat: the emptiest group of this track in this round, so that groups stay even.
+    // One seat: the fullest group of this track in this round that still has room,
+    // so that one group fills up before the next one opens.
+    // Groups are kept in the order of their ids, so between equals the lowest id wins.
     // Returns null when every group of the track is full in this round.
     Group pick(String round, String track) {
         Group best = null;
         for (Group g : groups) {
             if (!g.round().equals(round) || !g.track().equals(track)) continue;
             if (taken.get(g.id()) >= g.max()) continue;
-            if (best == null || fill(g) < fill(best)) best = g;
+            if (best == null || taken.get(g.id()) > taken.get(best.id())) best = g;
         }
         return best;
     }
 
-    double fill(Group g) {
-        return (double) taken.get(g.id()) / g.max();
-    }
-
     // A child with two tracks gets both or nothing.
-    // A child with one track (second is null) gets the round where that track is emptier.
+    // A child with one track (second is null) gets round A, and round B only when A is full.
     List<Group> place(String first, String second) {
         List<Group> places = new ArrayList<>();
         if (second == null) {
             Group a = pick("A", first);
-            Group b = pick("B", first);
-            if (a != null && (b == null || fill(a) <= fill(b))) places.add(a);
-            else if (b != null) places.add(b);
+            if (a == null) a = pick("B", first);
+            if (a != null) places.add(a);
         } else {
             Group a = pick("A", first);
             Group b = pick("B", second);
@@ -96,7 +93,12 @@ public class PlacementRule {
     public static void main(String[] args) {
         PlacementRule r = evening();
         check("empty evening, science + art", ids(r.place("science", "art")), "[A:G01, B:G12]");
-        check("the next science child goes to an emptier group", ids(r.place("science", "art")), "[A:G02, B:G13]");
+        check("the next science child joins the same groups", ids(r.place("science", "art")), "[A:G01, B:G12]");
+
+        r = evening();
+        r.taken.put("G01", 25);
+        r.taken.put("G02", 12);
+        check("G01 full, G02 half full: G02 before the empty G03", ids(r.place("science", null)), "[A:G02]");
 
         r = evening();
         r.taken.put("G06", 25);                                         // music is full in round A
@@ -110,7 +112,9 @@ public class PlacementRule {
 
         r = evening();
         r.taken.put("G06", 10);
-        check("one track: the emptier round", ids(r.place("music", null)), "[B:G14]");
+        check("one track: round A first", ids(r.place("music", null)), "[A:G06]");
+        r.taken.put("G06", 25);
+        check("one track: round B only when A is full", ids(r.place("music", null)), "[B:G14]");
 
         // A whole evening: 190 children, two different tracks each, chosen at random.
         r = evening();
