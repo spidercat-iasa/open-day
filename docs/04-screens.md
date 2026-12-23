@@ -16,7 +16,8 @@ architecture has to answer.
 |---|---|---|---|
 | 1 | "יום פתוח", the name of the evening | sees | Where is the name kept, so next year's evening does not need a new app? |
 | 2 | a box for the ID number | types | An ID number can start with zero. Does it survive being stored as a number? |
-| 3 | "המשך", continue | taps | How does the app know which of the three paths this ID number takes? |
+| 3 | "מספר תעודת הזהות אינו תקין", the ID number is not valid. Shown only after a bad number. | sees | What makes an ID number "not valid", when the app has no list of everyone's numbers? |
+| 4 | "המשך", continue | taps | How does the app know which of the three paths this ID number takes? |
 
 ## Choose tracks
 
@@ -25,10 +26,12 @@ architecture has to answer.
 | # | What is there | Sees, types or taps | The question it raises |
 |---|---|---|---|
 | 1 | "בחירת מסלולים", the title | sees | |
-| 2 | first track, a list, required | taps | Where does the list of tracks come from? |
-| 3 | second track, a list, optional | taps | What stops the same track being chosen twice? |
-| 4 | notes | types | Who reads the notes, and where? |
-| 5 | "סיום וצפייה בקבוצות", finish and see my workshops | taps | Where is the choice saved? The file from the registration system must not change. |
+| 2 | "שלום, נועה כהן", hello and the child's name | sees | Where does the name come from? The family did not type it. |
+| 3 | "לא את/ה?", not you? | taps | |
+| 4 | first track, a list, required | taps | Where does the list of tracks come from? |
+| 5 | second track, a list, optional | taps | What stops the same track being chosen twice? |
+| 6 | notes | types | Who reads the notes, and where? |
+| 7 | "סיום וצפייה בקבוצות", finish and see my workshops | taps | Where is the choice saved? The file from the registration system must not change. |
 
 ## Quick registration
 
@@ -50,9 +53,10 @@ architecture has to answer.
 | # | What is there | Sees, types or taps | The question it raises |
 |---|---|---|---|
 | 1 | "הקבוצות שלך", your groups | sees | |
-| 2 | round one: its time, the topic, the teacher, the room | sees | Four facts. Which of them belong to the child's place, and which to the group? |
-| 3 | round two, the same | sees | If a teacher or a room changes at the last moment, how many places must be fixed? |
-| 4 | "בדיקת תעודת זהות נוספת", check another ID number | taps | |
+| 2 | the child's name | sees | |
+| 3 | round one: its time, the topic, the teacher, the room | sees | Four facts. Which of them belong to the child's place, and which to the group? |
+| 4 | round two, the same | sees | If a teacher or a room changes at the last moment, how many places must be fixed? |
+| 5 | "בדיקת תעודת זהות נוספת", check another ID number | taps | |
 
 ## No room
 
@@ -86,6 +90,6 @@ architecture has to answer.
 
 ## Walking the MVP through the screens
 
-Start (types the ID number, continue) → Choose tracks (science, art, finish) → My workshops (two
+Start (types the ID number, continue) → Choose tracks (sees her name; science, art, finish) → My workshops (two
 cards). Every sentence of the walkthrough in `02-story-map.md` has a screen, and no screen is
 visited that the walkthrough does not need.

@@ -36,7 +36,8 @@
 
 ## 5. What will it not do?
 
-- No accounts and no passwords. The ID number is all a family types.
+- No accounts and no passwords. The ID number is all a family types. The app checks that it is a
+  real ID number, and it does not check whose it is.
 - No changing a place once it is given. Whoever wants to change goes to the secretary.
 - No waiting list. If a track is full, the family is asked to choose another.
 - The secretary does not edit anything while the evening runs. She prepares the groups before, and
@@ -60,5 +61,8 @@ needed, unlike the three files that only the secretary can open.
 
 - Whether a page can read the secretary's files and still open for anyone, with no sign-in. The
   files belong to a school account, and school accounts are often locked down.
-- Anyone can type any ID number. I decided that this is fine: the worst that happens is that
-  someone sees which room another child is in.
+- Anyone can type any ID number, and I still think that is fine for someone who means to: the
+  worst they see is which room another child is in. A slip is different. A parent who gets one
+  digit wrong could be shown another child's place, or register their own child under a number
+  that belongs to someone else. So the app checks that the number is a real ID number, and it
+  shows the child's name before anything is saved.
