@@ -96,7 +96,9 @@ The questions are the ones `04-screens.md` raised.
 |---|---|---|
 | Start | Where is the name of the evening kept? | Settings. Next year the secretary changes two rows and nothing else. |
 | Start | Does an ID number that starts with zero survive? | It is text in every table, and padded to nine digits before it is compared. |
+| Start | What makes an ID number "not valid"? | Its last digit is worked out from the other eight. The page checks it, and the server program checks it again. No list of numbers is needed. |
 | Start | How does the app know which path? | The server program looks in this order: Places (has a place: show it), then the registration file and Registrations (registered, with tracks: give a place; without: ask for tracks), and if the ID number is nowhere, the registration form. |
+| Choose tracks | Where does the child's name come from? | The registration file. A family that is not in it types the name themselves, in Quick registration. |
 | Choose tracks | Where does the list come from? | Tracks, the active rows. |
 | Choose tracks | What stops the same track twice? | The page refuses it, and the server program checks again. The page is never trusted. |
 | Choose tracks | Where is the choice saved? | A new row in Registrations, kind "chose tracks". |
@@ -110,7 +112,8 @@ The questions are the ones `04-screens.md` raised.
 
 ## 4. What happens when a family presses the button
 
-1. The page checks that what was typed is complete, and sends it.
+1. The page checks that what was typed is complete and that the ID number is a real one, and
+   sends it.
 2. The server program checks it again.
 3. It waits for its turn at **the one door**: only one request is inside at a time. If the wait is
    longer than fifteen seconds it gives up, and the family sees "Busy".
@@ -142,6 +145,7 @@ A risk is something I had never seen working, and that would stop the project if
 | 2 | Two families at once, one seat left. | `proofs/02-two-at-once/` | Both get it, unless only one is let in at a time. Hence the one door. |
 | 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills. But 40 children of 190 are sent back while other rooms have space. Open. |
 | 4 | The registration file is not what I assume. | `proofs/04-the-registration-file.md` | It is not. Five assumptions were wrong, and each changed something above. |
+| 5 | A parent gets one digit wrong and lands on another child. | `proofs/05-id-number/` | The check on the last digit catches every slip of one digit. The name on the screen covers the rest. |
 
 ## 7. What it is really built with
 
