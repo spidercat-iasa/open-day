@@ -54,19 +54,12 @@ architecture has to answer.
 |---|---|---|---|
 | 1 | "הקבוצות שלך", your groups | sees | |
 | 2 | the child's name | sees | |
-| 3 | round one: its time, the topic, the teacher, the room | sees | Four facts. Which of them belong to the child's place, and which to the group? |
-| 4 | round two, the same | sees | If a teacher or a room changes at the last moment, how many places must be fixed? |
+| 3 | a place: the round and its time, the topic, the teacher, the room | sees | Four facts. Which of them belong to the child's place, and which to the group? If a teacher or a room changes at the last moment, how many places must be fixed? |
+| 4 | a track with no free seat: "פנה אלינו לשיבוץ", come to us for a place | sees | The child has no place in this track. Where is it written that they asked for it? |
 | 5 | "בדיקת תעודת זהות נוספת", check another ID number | taps | |
 
-## No room
-
-<img src="screens/no-room.svg" width="230" alt="No room">
-
-| # | What is there | Sees, types or taps | The question it raises |
-|---|---|---|---|
-| 1 | "אין מקום", no room | sees | |
-| 2 | which track is full | sees | How does the app know a group is full? Is the count stored, or counted? |
-| 3 | "בחירה מחדש", choose again | taps | Was anything saved before the family was sent back? |
+The drawing shows a child who chose science and music when music was full. A child with two
+places sees two cards like the first one.
 
 ## Go to the secretary
 

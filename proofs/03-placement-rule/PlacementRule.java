@@ -50,14 +50,22 @@ public class PlacementRule {
         return best;
     }
 
-    // A child with two tracks gets both or nothing.
-    // A child with one track (second is null) gets round A, and round B only when A is full.
+    // One track on its own: round A, and round B only when A is full.
+    Group pickAnyRound(String track) {
+        Group g = pick("A", track);
+        if (g == null) g = pick("B", track);
+        return g;
+    }
+
+    // A child with two tracks gets both when both fit. When they do not, the child gets
+    // whatever does fit: the first track if it can be placed, otherwise the second.
+    // A child with one track has second == null.
+    // The answer may hold two places, one, or none.
     List<Group> place(String first, String second) {
         List<Group> places = new ArrayList<>();
         if (second == null) {
-            Group a = pick("A", first);
-            if (a == null) a = pick("B", first);
-            if (a != null) places.add(a);
+            Group only = pickAnyRound(first);
+            if (only != null) places.add(only);
         } else {
             Group a = pick("A", first);
             Group b = pick("B", second);
@@ -68,6 +76,10 @@ public class PlacementRule {
             if (a != null && b != null) {
                 places.add(a);
                 places.add(b);
+            } else {                                // both do not fit: place what does
+                Group one = pickAnyRound(first);
+                if (one == null) one = pickAnyRound(second);
+                if (one != null) places.add(one);
             }
         }
         for (Group g : places) taken.put(g.id(), taken.get(g.id()) + 1);
@@ -107,8 +119,9 @@ public class PlacementRule {
         r = evening();
         r.taken.put("G06", 25);
         r.taken.put("G14", 25);                                         // music is full everywhere
-        check("music full everywhere: nothing is given", ids(r.place("science", "music")), "[]");
-        check("... and no seat was taken on the way", r.taken.get("G01"), 0);
+        check("music full everywhere: science is still given", ids(r.place("science", "music")), "[A:G01]");
+        check("... the same when the full track was chosen first", ids(r.place("music", "science")), "[A:G01]");
+        check("... and a child who wants only music gets nothing", ids(r.place("music", null)), "[]");
 
         r = evening();
         r.taken.put("G06", 10);
@@ -119,12 +132,13 @@ public class PlacementRule {
         // A whole evening: 190 children, two different tracks each, chosen at random.
         r = evening();
         Random random = new Random(1);
-        int placed = 0, sentBack = 0;
+        int two = 0, one = 0, none = 0;
         for (int i = 0; i < 190; i++) {
             String first = TRACKS[random.nextInt(4)];
             String second = TRACKS[random.nextInt(4)];
             while (second.equals(first)) second = TRACKS[random.nextInt(4)];
-            if (r.place(first, second).isEmpty()) sentBack++; else placed++;
+            int got = r.place(first, second).size();
+            if (got == 2) two++; else if (got == 1) one++; else none++;
         }
         boolean over = false;
         StringBuilder fills = new StringBuilder();
@@ -133,7 +147,8 @@ public class PlacementRule {
             fills.append(g.id()).append('=').append(r.taken.get(g.id())).append('/').append(g.max()).append(' ');
         }
         System.out.println();
-        System.out.println("190 children: " + placed + " got two places, " + sentBack + " were sent back to choose again");
+        System.out.println("190 children: " + two + " got two places, " + one + " got one place and a 'come to us', "
+                + none + " got none");
         System.out.println(fills);
         check("no group went over its limit", over, false);
 
