@@ -6,7 +6,7 @@
 
 A girl and her father walk in at ten to six. He scans the QR code on the door and the app opens.
 He types her ID number. They registered a month ago but did not choose tracks, so the app asks
-for them: she picks science and art. The app gives her a place in a group and shows two
+for them: she picks science and art. The app gives her a place in each round and shows two
 workshops: science in the chemistry lab at six, art in the sculpture room at half past. They walk
 to the lab.
 
@@ -15,8 +15,8 @@ to the lab.
 **Place:** Start
 
 - Sees: the name of the evening, and a box for an ID number.
-- Does: continue → leads to **My group**, if the child already has a place.
-- Does: continue → leads to **My group**, if the child registered ahead with tracks. The app
+- Does: continue → leads to **My workshops**, if the child already has a place.
+- Does: continue → leads to **My workshops**, if the child registered ahead with tracks. The app
   gives them a place on the way.
 - Does: continue → leads to **Choose tracks**, if the child registered ahead without tracks.
 - Does: continue → leads to **Quick registration**, if the app does not know this ID number.
@@ -24,20 +24,20 @@ to the lab.
 **Place:** Choose tracks
 
 - Sees: a list for the first track, and a list for a second one.
-- Does: finish → leads to **My group**.
-- Does: finish → leads to **No room**, if no group with these tracks has a free seat.
+- Does: finish → leads to **My workshops**.
+- Does: finish → leads to **No room**, if one of these tracks has no free seat in either round.
 
 **Place:** Quick registration
 
 - Sees: boxes for the child's name, the parent's name, phone and email, the two tracks, and notes.
-- Does: register → leads to **My group**.
-- Does: register → leads to **No room**, if no group with these tracks has a free seat.
+- Does: register → leads to **My workshops**.
+- Does: register → leads to **No room**, if one of these tracks has no free seat in either round.
 - Does: change the ID number → leads to **Start**.
 
-**Place:** My group
+**Place:** My workshops
 
-- Sees: the group's two workshops. For each: the round and its time, the topic, the teacher and
-  the room.
+- Sees: two cards, one for each round. On each: the round and its time, the topic, the teacher
+  and the room.
 - Does: check another ID number → leads to **Start**.
 
 **Place:** No room
@@ -63,7 +63,7 @@ to the lab.
 | He scans the QR code on the door and the app opens. | Start | (arrives) |
 | He types her ID number. | Start | continue |
 | The app asks for tracks: she picks science and art. | Choose tracks | finish |
-| The app gives her a place in a group and shows two workshops. | My group | (sees) |
+| The app gives her a place in each round and shows two workshops. | My workshops | (sees) |
 | They walk to the lab. | — | the app is done |
 
 ## 3. The first time
