@@ -36,8 +36,10 @@ separately: the children of a workshop do not move on together.
 - As a parent who registered without choosing tracks, I choose them now, so my child still gets
   the workshops they want.
 - As a parent who never registered, I register on the spot, so my child can take part tonight.
-- As a parent, my child gets a place in a workshop of each track we chose, one in each round, and
-  the groups are kept even in size, so no room is crowded while another is half empty.
+- As a parent, my child gets a place in a workshop of each track we chose, one in each round, so
+  there is a seat waiting in both.
+- As the secretary, I want one group to fill up before the next one opens, so that no teacher
+  stands in front of four children while the room next door is full.
 - As a parent, I see each workshop's topic, teacher, room and time, so we walk straight there.
 
 ## 3. The MVP walkthrough

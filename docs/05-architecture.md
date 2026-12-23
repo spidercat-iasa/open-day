@@ -144,10 +144,11 @@ The rule is the app's own logic, and it is the starred card on the story map. It
 tracks a child chose and how full every group is, and it answers with places. It reads and writes
 nothing itself, which is what lets me test it on its own (`proofs/03-placement-rule/`).
 
-- **One seat:** the emptiest group of that track in that round, so that groups stay even.
+- **One seat:** the fullest group of that track in that round that still has room. One group
+  fills up before the next one opens. Between equals, the lowest group id.
 - **Two tracks:** the first track in round one and the second in round two. If that does not fit,
   the other way round. If neither fits, no place at all, and the family chooses again.
-- **One track:** the round where that track is emptier.
+- **One track:** round one, and round two only when round one is full.
 
 ## 6. The risks, and their proofs
 
@@ -157,7 +158,7 @@ A risk is something I had never seen working, and that would stop the project if
 |---|---|---|---|
 | 1 | The page must open with no sign-in and still read a school account's files. | `proofs/01-open-without-sign-in.md` | It can. Checked before anything else was drawn. |
 | 2 | Two families at once, one seat left. | `proofs/02-two-at-once/` | Both get it, unless only one is let in at a time. Hence the one door. |
-| 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills. But 40 children of 190 are sent back while other rooms have space. Open. |
+| 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills, and groups fill one at a time: in the invented evening two rooms stay empty. But 40 children of 190 are still sent back. Open. |
 | 4 | The registration file is not what I assume. | `proofs/04-the-registration-file.md` | It is not. Five assumptions were wrong, and each changed something above. Bad rows are now fixed the day before, not dropped on the evening. |
 | 5 | A parent gets one digit wrong and lands on another child. | `proofs/05-id-number/` | The check on the last digit catches every slip of one digit. The name on the screen covers the rest. |
 
