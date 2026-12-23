@@ -16,9 +16,8 @@ to the lab.
 
 - Sees: the name of the evening, and a box for an ID number.
 - Does: continue → stays here, with a line saying so, if what was typed is not a real ID number.
-- Does: continue → leads to **My workshops**, if the child already has a place.
-- Does: continue → leads to **My workshops**, if the child registered ahead with tracks. The app
-  gives them a place on the way.
+- Does: continue → leads to **My workshops**, if the child already has a place. That is most
+  children: everyone who registered ahead with tracks was given a place the day before.
 - Does: continue → leads to **Choose tracks**, if the child registered ahead without tracks.
 - Does: continue → leads to **Quick registration**, if the app does not know this ID number.
 
@@ -78,6 +77,10 @@ The real first time is the secretary's, days before the evening. She fills in th
 and the list of groups: which workshop in which round, with which teacher, in which room, and how
 many seats. There is no place in the app for that. She does it in the database itself, and stops
 touching it when the evening begins.
+
+There is a third first time, and it is mine. The day before the evening I run the placement once
+for every child who registered ahead with tracks. First as a rehearsal that writes nothing and
+lists the rows it cannot place, so that those rows can be fixed. Then for real.
 
 ## 4. My risks, first list
 

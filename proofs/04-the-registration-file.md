@@ -22,5 +22,8 @@ write it and I cannot change how it is made. What is in it that I am not expecti
 - The app reads the file by the names of the columns, not by their position.
 - Only rows of the date written in Settings count. A child registered for the earlier date is, for
   tonight, not registered.
-- A track that we do not offer is dropped, and so is a second track that repeats the first.
+- A track that we do not offer, or a second track that repeats the first, is not dropped quietly
+  any more. The rehearsal the day before lists these rows and they are fixed by hand. (At first I
+  dropped them on the evening itself. A child would then have been placed by half of what they
+  asked for, and nobody would have known.)
 - The private notes are cut out by the server program. They are never sent to a phone.
