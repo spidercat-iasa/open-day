@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | **What the person is doing** | Walking in | Saying who the child is | Filling in what is missing | Getting a place | Going to the workshops |
 | **MVP** | open the app from the QR code at the entrance | type the child's ID number | choose tracks, if none were chosen | ★ get a place in each round | see my two workshops: topic, teacher, room, time |
-| **MVP** |  | see the child's name, to be sure it is the right child | register on the spot, if not registered |  |  |
+| **MVP** |  | see the child's name, to be sure it is the right child | register on the spot, if not registered | be told to come to the secretary about a track that is full |  |
 | **— the line —** | — | — | — | — | — |
 | **Later** | get the link by message the day before | scan the ID card with the camera | change the tracks I chose | join a waiting list when a track is full | see a map of the school |
 | **Later** |  |  |  | ask to be with a friend | be ticked off at the door |
@@ -38,6 +38,10 @@ separately: the children of a workshop do not move on together.
 - As a parent who never registered, I register on the spot, so my child can take part tonight.
 - As a parent, my child gets a place in a workshop of each track we chose, one in each round, so
   there is a seat waiting in both.
+- As a parent whose child chose a track that is full, I still get the place that fits, and I am
+  told to come to the secretary about the other, so we do not leave with nothing.
+- As the secretary, I want every family that came to be written down, even when I could not
+  seat the child, so that I can call them tomorrow.
 - As the secretary, I want one group to fill up before the next one opens, so that no teacher
   stands in front of four children while the room next door is full.
 - As a parent, I see each workshop's topic, teacher, room and time, so we walk straight there.

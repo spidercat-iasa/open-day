@@ -103,10 +103,10 @@ The questions are the ones `04-screens.md` raised.
 | Choose tracks | What stops the same track twice? | The page refuses it, and the server program checks again. The page is never trusted. |
 | Choose tracks | Where is the choice saved? | A new row in Registrations, kind "chose tracks". |
 | Quick registration | Where do late registrations live? | Registrations, kind "registered late". |
-| Quick registration | What if registering works and placing does not? | They are written together or not at all. See section 4. |
+| Quick registration | What if registering works and placing does not? | The registration is always written. Places are written for whatever fits: two, one or none. See section 4. |
 | My workshops | Which facts belong to the place, and which to the group? | The place holds the round, the track and the group id. The teacher and the room are read from Groups, and the time from Settings. |
-| No room | How does the app know a group is full? | It counts the rows in Places that point at the group and compares with its seats. |
-| No room | Was anything saved before the family was sent back? | No. Nothing is written unless every place fits. |
+| My workshops | Where is it written that a child asked for a track they did not get? | In Registrations, or in the registration file. The app compares what was asked for with the rows in Places, each time, and shows "come to us" for the difference. Nothing extra is stored. |
+| My workshops | How does the app know a group is full? | It counts the rows in Places that point at the group and compares with its seats. |
 | Go to the secretary | Which failures end here? | Anything the server program did not expect: a file it cannot read, a setting that is missing. |
 | Busy | Busy with what? | Another family is inside the one door. See section 4. |
 
@@ -121,7 +121,7 @@ The questions are the ones `04-screens.md` raised.
    door is used.
 5. If the child already has a place, it answers with that place. Pressing twice gives one place.
 6. Otherwise it runs the placement rule on what it just read.
-7. It writes the registration and the places in one go.
+7. It writes the registration, always, and then the places that fit, all of them in one go.
 8. It leaves the door, and answers.
 
 A child who already has a place is shown it even if the door is busy for too long. Showing a
@@ -147,7 +147,8 @@ nothing itself, which is what lets me test it on its own (`proofs/03-placement-r
 - **One seat:** the fullest group of that track in that round that still has room. One group
   fills up before the next one opens. Between equals, the lowest group id.
 - **Two tracks:** the first track in round one and the second in round two. If that does not fit,
-  the other way round. If neither fits, no place at all, and the family chooses again.
+  the other way round. If neither fits, whatever does: the first track on its own, and if it has
+  no seat anywhere, the second. The answer holds two places, one, or none.
 - **One track:** round one, and round two only when round one is full.
 
 ## 6. The risks, and their proofs
@@ -158,7 +159,7 @@ A risk is something I had never seen working, and that would stop the project if
 |---|---|---|---|
 | 1 | The page must open with no sign-in and still read a school account's files. | `proofs/01-open-without-sign-in.md` | It can. Checked before anything else was drawn. |
 | 2 | Two families at once, one seat left. | `proofs/02-two-at-once/` | Both get it, unless only one is let in at a time. Hence the one door. |
-| 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills, and groups fill one at a time: in the invented evening two rooms stay empty. But 40 children of 190 are still sent back. Open. |
+| 3 | The placement rule is wrong in some case I did not think of. | `proofs/03-placement-rule/` | No group overfills, and groups fill one at a time. Nobody is sent back any more: of 190 invented children, 141 get two places, 43 get one and a "come to us", 6 get none, and all 190 are registered. |
 | 4 | The registration file is not what I assume. | `proofs/04-the-registration-file.md` | It is not. Five assumptions were wrong, and each changed something above. Bad rows are now fixed the day before, not dropped on the evening. |
 | 5 | A parent gets one digit wrong and lands on another child. | `proofs/05-id-number/` | The check on the last digit catches every slip of one digit. The name on the screen covers the rest. |
 

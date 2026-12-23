@@ -25,26 +25,19 @@ to the lab.
 
 - Sees: the child's name, a list for the first track, and a list for a second one.
 - Does: "not you?" → leads to **Start**.
-- Does: finish → leads to **My workshops**.
-- Does: finish → leads to **No room**, if one of these tracks has no free seat in either round.
+- Does: finish → leads to **My workshops**, always.
 
 **Place:** Quick registration
 
 - Sees: boxes for the child's name, the parent's name, phone and email, the two tracks, and notes.
-- Does: register → leads to **My workshops**.
-- Does: register → leads to **No room**, if one of these tracks has no free seat in either round.
+- Does: register → leads to **My workshops**, always.
 - Does: change the ID number → leads to **Start**.
 
 **Place:** My workshops
 
-- Sees: the child's name, and two cards, one for each round. On each: the round and its time, the topic, the teacher
-  and the room.
+- Sees: the child's name, and a card for each place: the round and its time, the topic, the
+  teacher and the room. For a track that had no free seat, a card that says: come to us.
 - Does: check another ID number → leads to **Start**.
-
-**Place:** No room
-
-- Sees: which track is full.
-- Does: choose again → leads to **Choose tracks**.
 
 **Place:** Go to the secretary
 

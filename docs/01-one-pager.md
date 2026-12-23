@@ -32,14 +32,17 @@
 - The user can type the child's ID number and see the child's workshops: topic, teacher, room and
   time. (The app is pointless without this.)
 - The user can choose the child's tracks on the spot, if they registered without choosing.
-- The user can register on the spot, if they never registered, and get a place right away.
+- The user can register on the spot, if they never registered, and get a place right away. The
+  registration is kept even when no place could be given.
 
 ## 5. What will it not do?
 
 - No accounts and no passwords. The ID number is all a family types. The app checks that it is a
   real ID number, and it does not check whose it is.
 - No changing a place once it is given. Whoever wants to change goes to the secretary.
-- No waiting list. If a track is full, the family is asked to choose another.
+- No waiting list, and no choosing again at the entrance. If a track is full, the child gets the
+  place that does fit, the registration is kept, and for the rest the app says: come to us. The
+  secretary takes it from there.
 - The secretary does not edit anything while the evening runs. She prepares the groups before, and
   the app does the rest.
 - It never changes the file that comes out of the registration system. It only reads it.
